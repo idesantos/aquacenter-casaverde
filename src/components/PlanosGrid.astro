@@ -9,7 +9,7 @@ import { planos, whatsappLink } from '../data/site';
       <p class="plano__pub">{p.publico}</p>
       <h3 class="plano__nome">{p.nome}</h3>
       <p class="plano__dest">{p.destaque}</p>
-      <a class="btn btn--accent btn--sm" href={whatsappLink(`Olá! Gostaria de mais informações sobre o plano ${p.nome} (${p.destaque}).`)} target="_blank" rel="noopener" data-track="whatsapp">
+      <a class="btn btn--accent btn--sm" href={whatsappLink()} target="_blank" rel="noopener" data-track="whatsapp">
         <Icon name="whatsapp" /> Quero este plano
       </a>
     </article>

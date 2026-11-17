@@ -8,7 +8,7 @@ import PlanosGrid from '../components/PlanosGrid.astro';
 import VisitBlock from '../components/VisitBlock.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
-import { site, whatsappLink, MSG_INFO_ACADEMIA } from '../data/site';
+import { site, whatsappLink } from '../data/site';
 import { modalidades } from '../data/modalidades';
 import { url } from '../lib/url';
 
@@ -125,7 +125,7 @@ const extras = [
         <p>Chame no WhatsApp. A nossa equipe tira suas dúvidas sobre modalidades, horários e planos.</p>
       </div>
       <div class="conv__actions">
-        <a class="btn btn--accent" href={whatsappLink(MSG_INFO_ACADEMIA)} target="_blank" rel="noopener" data-track="whatsapp"><Icon name="whatsapp" /> Falar no WhatsApp</a>
+        <a class="btn btn--accent" href={whatsappLink()} target="_blank" rel="noopener" data-track="whatsapp"><Icon name="whatsapp" /> Falar no WhatsApp</a>
         <a class="btn btn--ghost" href={site.telefone.link} data-track="telefone"><Icon name="phone" /> {site.telefone.exibicao}</a>
       </div>
     </div>

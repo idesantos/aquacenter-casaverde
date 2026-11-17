@@ -153,5 +153,3 @@ export const categoriaNome: Record<Categoria, string> = {
   kids: 'Kids',
 };
 
-export const mensagemModalidade = (nome: string) =>
-  `Olá! Gostaria de agendar uma aula experimental de ${nome}.`;

@@ -46,13 +46,13 @@ export const funcionamento = {
   } as Record<number, [number, number] | null>,
 };
 
-export const MSG_AULA_GRATIS =
-  'Olá! Gostaria de mais informação sobre dias e horários disponíveis para minha aula grátis';
+// Todos os botões de WhatsApp abrem com a mesma frase (pedido do Ide em 17/11/2026).
+// Só o formulário do contato acrescenta o que a pessoa preencheu, depois da frase.
+export const MSG_WHATSAPP = 'Vim do site e gostaria de saber mais';
 
-export const MSG_INFO_ACADEMIA = 'Olá! Gostaria de mais informações da academia.';
-
-export function whatsappLink(mensagem: string = MSG_AULA_GRATIS) {
-  return `https://api.whatsapp.com/send?phone=${site.whatsapp.numero}&text=${encodeURIComponent(mensagem)}`;
+export function whatsappLink(detalhes?: string) {
+  const texto = detalhes ? `${MSG_WHATSAPP}\n\n${detalhes}` : MSG_WHATSAPP;
+  return `https://api.whatsapp.com/send?phone=${site.whatsapp.numero}&text=${encodeURIComponent(texto)}`;
 }
 
 export const diferenciaisAcademia = [
