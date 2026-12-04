@@ -62,6 +62,13 @@ body {
   overflow-x: clip;
 }
 
+/* Reserva para iOS 15 ou anterior, que não conhece clip. */
+@supports not (overflow-x: clip) {
+  body {
+    overflow-x: hidden;
+  }
+}
+
 img,
 svg,
 canvas,

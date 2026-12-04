@@ -79,6 +79,14 @@ export default defineConfig({
   trailingSlash: 'always',
   redirects: Object.fromEntries(Object.entries(antigas).map(([de, para]) => [de, `${base}${para}`])),
   devToolbar: { enabled: false },
+  vite: {
+    build: {
+      // O padrão do Vite 8 mira navegadores de 2023 para cá (iOS 16.4). Com ele, o CSS sai com
+      // @media (width<=720px), que iPhone com iOS 15 ou anterior ignora: o celular recebe o layout de computador.
+      target: ['safari14', 'ios14', 'chrome87', 'edge88', 'firefox78'],
+      cssTarget: ['safari12', 'ios12', 'chrome70', 'edge79', 'firefox68'],
+    },
+  },
   integrations: [
     sitemap({ filter: (page) => !Object.keys(antigas).some((de) => page.endsWith(de)) }),
     {
